@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нэвтрэх — GG STORE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="login-page-wrapper">
+    <div class="login-box">
+      <div class="auth-header">
+        <div class="logo-icon" style="margin: 0 auto 14px; width: 46px; height: 46px; font-size: 22px;">🎮</div>
+        <h2 style="font-size: 24px; font-weight: 800;">GG <span style="color: var(--purple);">STORE</span></h2>
+        <p style="margin-top: 6px;">Нүүр хуудас руу орохын тулд нэвтэрнэ үү.</p>
+      </div>
+
+      <form id="standaloneLoginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Хэрэглэгчийн нэр</label>
+          <input type="text" id="loginUsername" placeholder="Жишээ: Batbold" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Нууц үг</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn-primary full-width" style="margin-top: 6px;">
+          Нэвтрэх ба Нүүр хуудас руу орох →
+        </button>
+      </form>
+
+      <div class="prev-stats-box" id="prevStatsBox">
+        Та өмнө нь <strong>0 удаа</strong> нэвтэрсэн байна.
+      </div>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

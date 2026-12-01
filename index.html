@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нүүр — GG STORE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🎮</div>
+          <span class="logo-text">GG<span>STORE</span></span>
+        </a>
+
+        <nav class="nav-links" id="headerNav">
+          <button class="nav-link active" id="homeNavBtn" onclick="goHome()">Нүүр (Home)</button>
+          <button class="nav-link" data-platform="ALL">Дэлгүүр</button>
+          <button class="nav-link" data-platform="PC">PC</button>
+          <button class="nav-link" data-platform="PlayStation">PlayStation</button>
+          <button class="nav-link" data-platform="Xbox">Xbox</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Тоглоом хайх..." />
+        </div>
+
+        <button class="icon-btn cart-btn" id="openCartBtn" title="Сагс">
+          🛍️
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="user-profile-btn logged-in" id="userBtn" title="Нэвтрэлтийн түүх">
+          <span>👤</span>
+          <span id="headerUserName">Хэрэглэгч</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="container" id="loginStatusBanner">
+    <div class="session-banner">
+      <div class="session-info">
+        <div class="session-avatar">👾</div>
+        <div>
+          <h4 id="welcomeUserText">Сайн байна уу!</h4>
+          <p id="loginStatsText">Та энэ вэб рүү нийт 1 удаа нэвтэрсэн байна • Цаг, минут: 00:00</p>
+        </div>
+      </div>
+      <div class="session-actions">
+        <button class="btn-outline" id="viewHistoryBtn">Нэвтрэлтийн түүх</button>
+        <button class="btn-danger" id="logoutBtn">Гарах (Нэвтрэх хуудас)</button>
+      </div>
+    </div>
+  </div>
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-card" id="heroCard">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-badge" id="heroBadge">✨ ОНЦЛОХ ТОГЛООМ</span>
+          <h1 class="hero-title" id="heroTitle">CYBERPUNK 2077</h1>
+          <p class="hero-desc" id="heroDesc">Неон гэрэлт Night City-д тавтай морил. Дүрмийг эвдэж, өөрийн түүхийг бич.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroDetailBtn">Дэлгэрэнгүй →</button>
+            <span class="hero-platform" id="heroPlatform">🖥️ PC / Steam</span>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <div class="hero-dots" id="heroDots"></div>
+          <div class="hero-arrows">
+            <span class="hero-counter" id="heroCounter">01 — 03</span>
+            <button class="arrow-btn" id="prevSlide">‹</button>
+            <button class="arrow-btn" id="nextSlide">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <main class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <span class="section-subtitle">— ТОГЛООМЫН КАТАЛОГ</span>
+          <h2 class="section-title">Тоглоомууд<span class="dot">.</span></h2>
+          <p class="section-desc">Дараагийн тоглох тоглоомоо олоорой.</p>
+        </div>
+        <a href="#catalog" class="view-catalog-link">Каталог үзэх ↓</a>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-platform="ALL">⊞ Бүгд</button>
+          <button class="pill" data-platform="PC">🖥️ PC</button>
+          <button class="pill" data-platform="PlayStation">🎮 PlayStation</button>
+          <button class="pill" data-platform="Xbox">🎯 Xbox</button>
+        </div>
+
+        <select id="sortSelect" class="sort-select">
+          <option value="featured">Онцлох дарааллаар</option>
+          <option value="price-asc">Үнэ: Багаас их рүү</option>
+          <option value="price-desc">Үнэ: Ихээс бага руу</option>
+          <option value="name-asc">Нэр: А - Я</option>
+        </select>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">🎮</div>
+            <span class="logo-text">GG<span>STORE</span></span>
+          </div>
+          <p class="footer-about">
+            Монголын хамгийн найдвартай дижитал тоглоом болон бэлгийн карт худалдааны платформ. Албан ёсны лицензтэй түлхүүрүүдийг хормын дотор аваарай.
+          </p>
+          <div class="payment-badges">
+            <span>QPay</span>
+            <span>SocialPay</span>
+            <span>MonPay</span>
+            <span>VISA</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Цэс</h4>
+          <ul>
+            <li><a href="index.html">Нүүр хуудас (Home)</a></li>
+            <li><a href="login.html">Нэвтрэх хуудас</a></li>
+            <li><a href="#catalog" onclick="filterByPlatform('PC')">PC / Steam</a></li>
+            <li><a href="#catalog" onclick="filterByPlatform('PlayStation')">PlayStation Store</a></li>
+            <li><a href="#catalog" onclick="filterByPlatform('Xbox')">Xbox Live</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Тусламж</h4>
+          <ul>
+            <li><a href="#">Хэрхэн худалдан авах вэ?</a></li>
+            <li><a href="#">Түгээмэл асуултууд</a></li>
+            <li><a href="#">Үйлчилгээний нөхцөл</a></li>
+            <li><a href="#">Нууцлалын бодлого</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Холбоо барих</h4>
+          <ul>
+            <li>📍 Улаанбаатар хот, СБД</li>
+            <li>📞 +976 7700-8899</li>
+            <li>✉️ support@ggstore.mn</li>
+            <li>🕒 10:00 - 22:00 (Өдөр бүр)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          © 2026 <strong>GG STORE</strong>. Бүх зохиогчийн эрх хуулиар хамгаалагдсан.
+        </p>
+        <div class="social-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Discord</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Таны сагс (<span id="drawerCartCount">0</span>)</h3>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Нийт дүн:</span>
+        <strong id="cartTotalPrice">0 ₮</strong>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Худалдан авах →</button>
+    </div>
+  </aside>
+  <div class="modal-backdrop" id="gameModal">
+    <div class="modal-content">
+      <button class="close-btn modal-close" id="closeModalBtn">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <span class="modal-platform" id="modalPlatform"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-bottom">
+          <div class="modal-price" id="modalPrice"></div>
+          <button class="btn-primary" id="modalAddBtn">Сагсанд нэмэх</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-content auth-modal">
+      <button class="close-btn modal-close" id="closeHistoryBtn">✕</button>
+      <div class="auth-header">
+        <h3>🕒 Нэвтрэлтийн түүх</h3>
+        <p id="historySummaryText">Та нийт 0 удаа нэвтэрсэн байна.</p>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Сагсанд нэмэгдлээ!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
